@@ -100,9 +100,9 @@ for f in sorted(os.listdir(f"{S}/pages")):
 write(f"{P}/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>https://naija-eval.extrafemi.com{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 
-# the artifact preview takes one self-contained body (its host adds the skeleton; Google Fonts allowed there)
+# the artifact preview takes one self-contained body (its host adds the skeleton; system fonts stand in there)
 css = read(f"{S}/style.css")
-artifact = (f'<title>Naija Eval</title>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">\n'
+artifact = (f'<title>Naija Eval</title>\n'
             f"<style>\n{css}</style>\n<script>{read(f'{S}/theme.js')}</script>\n"
             + tpl.replace("{{SITEBAR}}", BAR.replace("{{nav}}", "".join(f'<a href="{h}">{l}</a>' for h, l in REPORT_NAV)).replace("{{nav_label}}", "Report sections"))
             + FOOT.replace("</body>\n</html>\n", "") + data_tag

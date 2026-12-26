@@ -24,6 +24,16 @@
   };
   Object.entries(figs).forEach(([id, [b, s]]) => { $(id).innerHTML = `<div class="big num">${b}</div><p>${s}</p>`; });
 
+  /* cover: the big lift, and three figures as squares of 36 dots */
+  $('hero-lift').textContent = `+${fmt(lift)}`;
+  const dots = pct => `<svg class="dots" viewBox="0 0 72 72" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i % 6) * 12 + 6}" cy="${Math.floor(i / 6) * 12 + 6}" r="3"${(i % 6) * 6 + Math.floor(i / 6) < Math.round(pct / 100 * 36) ? ' class="on"' : ''}/>`).join('')}</svg>`;
+  const yo = D.asr.yo_ng['n-atlas'].wer_nomarks;
+  $('hero-alloc').innerHTML = [
+    [natlas.avg / best.avg * 100, figs['fig-share'][0], figs['fig-share'][1]],
+    [ha['n-atlas'].wer, figs['fig-asr'][0], figs['fig-asr'][1]],
+    [yo, `${fmt(yo)}%`, `of Yoruba words wrong in speech-to-text, ignoring tone marks`],
+  ].map(([pct, big, text]) => `<div class="alloc">${dots(pct)}<div><p class="pct num">${big}</p><p class="what">${text}</p></div></div>`).join('');
+
   /* ticker: only numbers already on the page */
   const ey = 'en->yo';
   const tick = [
