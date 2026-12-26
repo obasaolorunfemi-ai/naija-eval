@@ -2,5 +2,6 @@
 (() => {
   const r = document.documentElement;
   r.classList.add('js');
+  r.dataset.theme = 'light';
   try { const t = localStorage.getItem('ne-theme'); if (t === 'light' || t === 'dark') r.dataset.theme = t; } catch (e) {}
 })();
